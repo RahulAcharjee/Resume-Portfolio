@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rahul Acharjee — Software Developer</title>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <style>
+    :root {
+      /* === REVERTED to neutral === */
+      --bg: #f6f6f5;
+      /* === MODIFIED to a multi-layered metallic gradient === */
+      --card: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0) 60%), linear-gradient(160deg, #e8eef2, #d8e2ea);
+      --text: #111216;
+      --muted: #6b6f76;
+      --accent: #0f9d9a;
+      --maxw: 980px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: Inter, system-ui, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 28px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(16, 24, 40, 0.06);
+      overflow: hidden;
+      /* === ADDED for a crisp edge === */
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+    }
+
+    header {
+      padding: 28px 28px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .left {
+      padding: 24px;
+      border-right: 1px solid #e2e8f0; /* Slightly adjusted for new bg */
+      background: none; /* Removed gradient to blend with card */
+    }
+
+    .right {
+      padding: 24px 32px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .role {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .hero-line {
+      font-size: 15px;
+      margin: 10px 0 0;
+      line-height: 1.35;
+    }
+
+    .hero-variants {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f2fbfb;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      border: 1px solid rgba(15, 157, 154, 0.08);
+    }
+
+    .contact small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    a.cta {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav {
+      padding: 12px 28px 0 28px;
+      border-bottom: 1px solid #e2e8f0; /* Slightly adjusted for new bg */
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid #e2e8f080; /* Slightly adjusted for new bg */
+    }
+
+    h2 {
+      font-size: 13px;
+      margin: 6px 0 12px;
+      color: var(--muted);
+    }
+
+    ul.skills {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    ul.skills li {
+      background: rgba(247, 251, 251, 0.5); /* Semi-transparent */
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      border: 1px solid rgba(238, 248, 248, 0.6);
+    }
+
+    .experience .role-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .experience .employer {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .bullets {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .bullets li {
+      margin: 8px 0;
+      line-height: 1.38;
+      max-width: 60ch;
+      font-size: 14px;
+    }
+
+    .projects .project {
+      margin-bottom: 18px;
+      padding: 14px;
+      background: rgba(251, 252, 252, 0.4); /* Semi-transparent */
+      border-radius: 10px;
+      border: 1px solid rgba(240, 244, 244, 0.5);
+    }
+
+    .project h3 {
+      margin: 0 0 6px;
+    }
+
+    .project .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .small-muted {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 18px 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* responsive */
+    @media (max-width:900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .left {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0; /* Slightly adjusted for new bg */
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px
+      }
+    }
+
+    /* print friendliness */
+    @media print {
+      body {
+        background: #fff
+      }
+
+      .card {
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+      }
+
+      .left {
+        background: transparent
+      }
+
+      a.cta {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <div class="card">
+      <div class="grid">
+        <aside class="left" aria-labelledby="name">
+          <h1 id="name">Rahul Acharjee</h1>
+          <div class="role">Software Developer • Systems • Finance - Capital Markets • Telecom Billing</div>
+          <div class="muted">Gurgaon, Haryana · acharjee1996rahul@gmail.com · (+91)7908132302</div>
+
+          <div style="margin-top:14px;">
+            <div class="small-muted"><h2>Links::</h2></div>
+            <div style="margin-top:8px;">
+              <a class="small-muted" href="https://www.linkedin.com/in/acharjeerahul1/" target="_blank"
+                rel="noopener">LinkedIn</a><br />
+              <a class="small-muted" href="https://github.com/RahulAcharjee" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <section style="margin-top:18px;">
+            <h2>Skills</h2>
+            <ul class="skills" aria-hidden="false">
+              <li>Core JAVA</li>
+              <li>C++/C</li>
+              <li>Oracle Pro*C</li>
+              <li>Oracle SQL/PL/SQL</li>
+              <li>Weblogic</li>
+              <li>Tuxedo</li>
+              <li>Shell scripting</li>
+              <li>UNIX/Linux</li>
+              <li>Performance tuning</li>
+              <li>Soap API</li>
+              <li>XML Handling</li>
+            </ul>
+          </section>
+
+          <section style="margin-top:12px;">
+            <h2>Quick</h2>
+            <div class="small-muted">Open to roles • Available for technical walkthroughs</div>
+            <a class="cta" href="mailto:acharjee1996rahul@gmail.com?subject=Portfolio%20Interest">Request
+              walkthrough</a>
+          </section>
+
+        </aside>
+
+        <div class="right">
+          <header>
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="badge">Enterprise Java & C++ Systems Developer</div>
+                <div class="small-muted">Scan:<strong> 7s read</strong></div>
+              </div>
+              <p class="hero-line"><strong>Built enterprise-grade Telecom Billing services and Financial Trading systems
+                  using Java, C++, and Oracle technologies.</strong></p>
+              <div class="hero-variants">
+                <div>
+                  <div class="small-muted" style="font-weight:600">Telecom Domain —</div>
+                  <div class="muted">I develop scalable billing systems using Core Java APIs, C++/Pro*C, and Oracle —
+                    optimized for high-transaction telecom environments with reliable middleware integrations.</div>
+                </div>
+                <div>
+                  <div class="small-muted" style="font-weight:600">Financial Domain —</div>
+                  <div class="muted">I build deterministic trading platforms with FIX protocol integration, entitlement
+                    modules, and automated monitoring — ensuring 99.9% uptime for derivatives and bonds systems.</div>
+                </div>
+                <div>
+                  <div class="small-muted" style="font-weight:600">Collaborative —</div>
+                  <div class="muted">I specialize in transforming complex business workflows into clean, testable
+                    solutions that development teams can confidently maintain and extend across domains.</div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <nav>
+            <div class="nav-links" role="navigation" aria-label="Primary">
+              <a href="#about">About</a>
+              <a href="#experience">Experience</a>
+              <a href="#projects">Projects</a>
+              <a href="#education">Education</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </nav>
+
+          <section id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About</h2>
+            <p style="max-width:66ch; margin-top:6px;">I’m a systems‑focused engineer who solves brittle billing
+              flows, deterministic trading platforms and messy middleware integrations. I prefer pragmatic refactors, clean interfaces, and
+              observability-first deployments.</p>
+            <p style="max-width:66ch; margin-top:8px;" class="small-muted"><em>Key Note:</em> I love untangling
+              transaction flows that other teams say are “too risky” to touch — that’s where the most predictable wins
+              hide.</p>
+          </section>
+
+          <section id="experience" aria-labelledby="exp-heading">
+            <h2 id="exp-heading">Experience</h2>
+
+            <article class="experience" aria-labelledby="amdocs">
+              <div class="role-title">Software Developer — Amdocs Development Centre India LLP</div>
+              <div class="employer">Jun 2021 — Present · Gurgaon</div>
+              <ul class="bullets">
+                <li><strong>Built AR/CSM/RMS billing modules</strong> using C++, Pro‑C and Tuxedo for telecom
+                  transaction processing.</li>
+                <li>Implemented Oracle SQL / PL/SQL routines and shell automation for reliable persistence and
+                  recoverability.</li>
+                <li>Refactored legacy COBOL/C components and added monitoring hooks to reduce incident dwell time.</li>
+                <li>[Variant B estimates] Optimized hot paths — <strong>~25% lower latency</strong> and <strong>~40%
+                    fewer defects</strong> in targeted modules. <span class="small-muted">[ESTIMATE — VERIFY]</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="experience" aria-labelledby="tcs" style="margin-top:14px;">
+              <div class="role-title">System Engineer — Tata Consultancy Services Ltd.</div>
+              <div class="employer">Jun 2018 — Jun 2021</div>
+              <ul class="bullets">
+                <li>Developed entitlement & trading modules using FIX protocol and Pro‑C for derivatives / bonds
+                  systems.</li>
+                <li>Automated FIX session monitoring and recovery workflows to maintain high availability.</li>
+                <li>Operated trading interfaces with attention to determinism and testability; reported near‑continuous
+                  uptime.</li>
+              </ul>
+            </article>
+          </section>
+
+          <section id="projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Projects (inline case studies)</h2>
+
+            <div class="projects">
+              <div class="project" id="proj-ensemble">
+                <h3>Ensemble Billing — Bidirectional API Framework</h3>
+                <div class="meta">Context → Amdocs billing integrations · Role → Design & implementation</div>
+                <p><strong>Situation:</strong> Multiple external frontends sent inconsistent payloads into internal
+                  transaction processors (Java ↔ Tuxedo), causing reconciliation gaps.</p>
+                <p><strong>Task:</strong> Create a single, maintainable bridge that maps inputs both ways and validates
+                  end‑to‑end integrity.</p>
+                <p><strong>Approach:</strong> Designed clear Interface/DataInfo modules, implemented DataMap
+                  translations, and added structured logging and test data for QA-ready builds.</p>
+                <p><strong>Outcome:</strong> Improved data integrity and simplified reconciliation. <strong>[ESTIMATE —
+                    VERIFY] Supported ~100k transactions/day and ~25% faster reconciliation workflows.</strong></p>
+                <p class="small-muted"><strong>Key takeaway:</strong> Observability + explicit data maps prevent most
+                  cross-team misunderstandings.</p>
+              </div>
+
+              <div class="project" id="proj-billing">
+                <h3>AR / CSM / RMS — Telecom Billing Modules</h3>
+                <div class="meta">Context → Core billing stack · Role → Core C++ & persistence</div>
+                <p><strong>Situation:</strong> Real-time and batch billing flows were brittle under load; DB operations
+                  and message handling were bottlenecks.</p>
+                <p><strong>Task:</strong> Implement reliable, maintainable modules with predictable performance.</p>
+                <p><strong>Approach:</strong> Built C/C++ and Pro‑C components with Tuxedo; used OOP patterns and
+                  optimized STL; added PL/SQL where needed; introduced monitoring hooks.</p>
+                <p><strong>Outcome:</strong> Stabilized flows and improved maintainability. <strong>[ESTIMATE — VERIFY]
+                    ~25% latency reduction in hot paths; ~40% fewer functional defects after refactor.</strong></p>
+                <p class="small-muted">Key takeaway: Small, targeted refactors yield outsized reliability benefits.</p>
+              </div>
+
+              <div class="project" id="proj-fix">
+                <h3>Trading Entitlement & FIX Automation</h3>
+                <div class="meta">Context → TCS client trading systems · Role → Entitlement & automation</div>
+                <p><strong>Situation:</strong> FIX sessions required frequent manual intervention; entitlement logic
+                  needed determinism across markets.</p>
+                <p><strong>Task:</strong> Reduce manual fixes and make entitlement processing predictable.</p>
+                <p><strong>Approach:</strong> Developed entitlement modules in Pro‑C, integrated FIX handlers, and
+                  automated session monitoring and recovery scripts.</p>
+                <p><strong>Outcome:</strong> Achieved continuous operations (99.9% uptime reported). Automation greatly
+                  reduced manual steps. <span class="small-muted">[ESTIMATE — VERIFY for percent reduction]</span></p>
+                <p class="small-muted">Key takeaway: Automation and explicit business rules prevent production surprises
+                  in low-latency systems.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="education" aria-labelledby="edu-heading">
+            <h2 id="edu-heading">Education</h2>
+            <p class="small-muted">B.Tech — Computer Science, Asansol Engineering College (2018) · GPA 7.78/10</p>
+          </section>
+
+          <section id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <p class="small-muted">Email: <a href="mailto:acharjee1996rahul@gmail.com">acharjee1996rahul@gmail.com</a> ·
+              Phone: (+91)7908132302</p>
+            <p class="small-muted">LinkedIn: <a href="https://www.linkedin.com/in/acharjeerahul1/"
+                target="_blank">profile</a> · GitHub: <a href="https://github.com/RahulAcharjee"
+                target="_blank">repo</a></p>
+            <p style="margin-top:12px;"><em class="small-muted">Hand-crafted by Rahul Acharjee — polished for clarity
+                and context.</em></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a =>
+    {
+      a.addEventListener('click', function (e)
+      {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+
+</html>
